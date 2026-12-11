@@ -40,8 +40,7 @@ jobs:
         run: uv sync --locked --all-extras --dev
 
       - name: Commitizen Check
-        if: ${{ github.event_name == 'pull_request' }} &&
-          ${{ !cancelled() }}
+        if: ${{ github.event_name == 'pull_request' && !cancelled() }}
         env:
           TITLE: ${{ github.event.pull_request.title }}
         run: |
