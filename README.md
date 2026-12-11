@@ -22,6 +22,6 @@ uv run pytest
 
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/) (`type(scope): summary`). PR titles do too, since PRs are squash-merged.
 
-Hooks run through uv run, so ruff, ty and commitizen use the versions pinned in uv.lock.
+Hooks run through `uv run`, so ruff, ty and commitizen use the versions pinned in `uv.lock`.
 
-To change one, use uv add --dev <package> rather than editing prek.toml.
+To change one, use `uv add --dev <package>` rather than editing `prek.toml`.
