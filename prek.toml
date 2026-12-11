@@ -21,4 +21,6 @@ hooks = [
   # Type checking needs the whole program, not just the staged files.
   { id = "ty", name = "ty check", entry = "uv run ty check", language = "system", types_or = ["python", "pyi"], pass_filenames = false },
   { id = "commitizen", name = "commitizen check", entry = "uv run cz check --commit-msg-file", language = "system", stages = ["commit-msg"] },
+  { id = "tombi-format", name = "tombi format", entry = "uv run tombi format --error-on-warnings", language = "system", types_or = ["toml"] },
+  { id = "tombi-lint", name = "tombi lint", entry = "uv run tombi lint --error-on-warnings", language = "system", types_or = ["toml"] },
 ]
