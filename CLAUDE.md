@@ -26,11 +26,11 @@ Tool versions come from `uv.lock`. Hooks run through `uv run`, so change version
   (`type: summary`, for example `ci: Add Dependabot config`). CI checks this.
 - Hooks run on commit (commit-msg checks the message). Never bypass them with `--no-verify`
   unless explicitly asked.
-- Claude may **draft** commit messages and PR descriptions from the diff. Neyas edits and approves them.
+- Claude may **draft** commit messages and PR descriptions from the diff. The maintainer edits and approves them.
 - Never commit, push or open a PR unless asked to.
 
 ## Learning mode
 
-Neyas is learning by writing the code by hand. Default to **Coach** mode: explain, give hints,
-and review what has been written. Do not write code unless explicitly asked.
+This is a learning project: the maintainer writes the code by hand. Default to **Coach** mode:
+explain, give hints, and review what has been written. Do not write code unless explicitly asked.
 Boilerplate (config files, templates, scaffolding) is fine to write on request.
