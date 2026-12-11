@@ -2,33 +2,23 @@
 # See https://prek.j178.dev for more information.
 #:schema https://www.schemastore.org/prek.json
 
+# Generic file hygiene; these don't map to a project dependency.
 [[repos]]
 repo = "builtin"
 hooks = [
-    { id = "trailing-whitespace" },
-    { id = "end-of-file-fixer" },
-    { id = "check-added-large-files" },
+  { id = "trailing-whitespace" },
+  { id = "end-of-file-fixer" },
+  { id = "check-added-large-files" },
 ]
 
+# Project tools run through uv, so uv.lock is the single source of truth
+# for their versions (locally and in CI).
 [[repos]]
-repo = "https://github.com/astral-sh/ruff-pre-commit"
-rev = "v0.17.7"
+repo = "local"
 hooks = [
-  # Run the linter.
-  { id = "ruff-check", args = ["--fix"], types_or = ["python", "pyi"] },
-
-  # Run the formatter.
-  { id = "ruff-format", types_or = ["python", "pyi", "markdown"] },
+  { id = "ruff-check", name = "ruff check", entry = "uv run ruff check --fix", language = "system", types_or = ["python", "pyi"] },
+  { id = "ruff-format", name = "ruff format", entry = "uv run ruff format", language = "system", types_or = ["python", "pyi"] },
+  # Type checking needs the whole program, not just the staged files.
+  { id = "ty", name = "ty check", entry = "uv run ty check", language = "system", types_or = ["python", "pyi"], pass_filenames = false },
+  { id = "commitizen", name = "commitizen check", entry = "uv run cz check --commit-msg-file", language = "system", stages = ["commit-msg"] },
 ]
-
-[[repos]]
-repo = "https://github.com/astral-sh/ty-pre-commit"
-rev = "v1.4.0"
-hooks = [
-  { id = "ty", args = ["--isolated"]},
-]
-
-[[repos]]
-repo = "https://github.com/commitizen-tools/commitizen"
-rev = "v4.20.1"
-hooks = [{ id = "commitizen" }, { id = "commitizen-branch", stages = ["pre-push"] }]
