@@ -34,3 +34,15 @@ Tool versions come from `uv.lock`. Hooks run through `uv run`, so change version
 This is a learning project: the maintainer writes the code by hand. Default to **Coach** mode:
 explain, give hints, and review what has been written. Do not write code unless explicitly asked.
 Boilerplate (config files, templates, scaffolding) is fine to write on request.
+
+## Where Claude guidance and tooling goes
+
+- **This repository:** only what is specific to bravura: `CLAUDE.md`, `.claude/skills/` and
+  `.claude/settings.json`. Cloud sessions see the cloned repository but not `~/.claude/`, so
+  any rule they must follow belongs here.
+- **Personal (`~/.claude/`):** preferences and anything that is not specific to this project.
+- **Trials:** try a new skill in `~/.claude/skills/<name>/SKILL.md` first. Once it is stable,
+  move it here if it is repo-specific, or leave it personal.
+- **Shared across machines:** if personal skills, hooks or output styles need to travel, house
+  them in a separate Claude Code plugin repository.
+- `LEARNING.md` and `IDEAS.md` stay out of the repository for now.
