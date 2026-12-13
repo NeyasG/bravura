@@ -1,7 +1,7 @@
-from bravura import main
+from fastapi.testclient import TestClient
 
 
-def test_main(capsys):
-    main()
-
-    assert capsys.readouterr().out == "Hello from bravura!\n"
+def test_read_main(client: TestClient):
+    response = client.get("/")
+    assert response.status_code == 200
+    assert response.json() == {"msg": "Hello World"}
