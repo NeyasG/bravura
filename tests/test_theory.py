@@ -2,7 +2,7 @@ import pytest
 
 from bravura.theory import Root, ScaleType, notes_of_scale
 
-test_scale_results = [
+EXPECTED_SCALE_CASES = [
     (
         Root.C,
         ScaleType.MAJOR,
@@ -32,6 +32,6 @@ test_scale_results = [
 ]
 
 
-@pytest.mark.parametrize("root, scale_type, expected", test_scale_results)
-def test_c_major_scale_notes(root, scale_type, expected):
+@pytest.mark.parametrize("root, scale_type, expected", EXPECTED_SCALE_CASES)
+def test_scale_notes(root, scale_type, expected):
     assert notes_of_scale(root, scale_type) == expected
