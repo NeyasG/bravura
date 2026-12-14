@@ -20,14 +20,16 @@ class Root(StrEnum):
     B = "b"
 
 
+INTERVALS_BY_SCALE_TYPE = {
+    ScaleType.MAJOR: MAJOR_SCALE_INTERVALS,
+    ScaleType.MINOR: MINOR_SCALE_INTERVALS,
+}
+
+
 def notes_of_scale(root: Root, scale_type: ScaleType) -> list[str]:
     notes_index = NOTES.index(root.upper())
     notes = [NOTES[notes_index]]
-    scale_intervals = (
-        MAJOR_SCALE_INTERVALS
-        if scale_type == ScaleType.MAJOR
-        else MINOR_SCALE_INTERVALS
-    )
+    scale_intervals = INTERVALS_BY_SCALE_TYPE[scale_type]
     for interval in scale_intervals[:-1]:
         notes_index += interval
         notes.append(NOTES[notes_index % len(NOTES)])
