@@ -1,24 +1,9 @@
-from enum import StrEnum
-
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
 
+from bravura.theory import Root, ScaleType, notes_of_scale
+
 app = FastAPI()
-
-
-class ScaleType(StrEnum):
-    MAJOR = "major"
-    MINOR = "minor"
-
-
-class Root(StrEnum):
-    C = "c"
-    D = "d"
-    E = "e"
-    F = "f"
-    G = "g"
-    A = "a"
-    B = "b"
 
 
 @app.get("/")
@@ -50,7 +35,7 @@ def serve_scales(root: Root | None = None, scale_type: ScaleType | None = None):
             <body>
                 <h1>
                 You chose the {root} {scale_type} scale!
-                C, D, E, F, G, A, B
+                {", ".join(notes_of_scale(root, scale_type))}
                 </h1>
             </body>
         </html>

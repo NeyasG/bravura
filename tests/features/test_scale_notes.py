@@ -1,10 +1,7 @@
 from fastapi.testclient import TestClient
-from pytest_bdd import given, parsers, scenario, then, when
+from pytest_bdd import given, parsers, scenarios, then, when
 
-
-@scenario("scales.feature", "C Major")
-def test_scales():
-    pass
+scenarios("scales.feature")
 
 
 @given("I'm on the scale page")
@@ -12,9 +9,12 @@ def load_scale_page(client: TestClient):
     assert client.get("/scales").status_code == 200
 
 
-@when("I choose the scale c major", target_fixture="scale_response")
-def choose_scale(client: TestClient):
-    return client.get("/scales", params={"root": "c", "scale_type": "major"})
+@when(
+    parsers.parse("I choose the scale {root} {scale_type}"),
+    target_fixture="scale_response",
+)
+def choose_scale(client: TestClient, root, scale_type):
+    return client.get("/scales", params={"root": root, "scale_type": scale_type})
 
 
 def split_notes(note_str: str):
