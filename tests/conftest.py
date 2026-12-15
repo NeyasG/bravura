@@ -1,7 +1,7 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from bravura import app
+from bravura.app import app
 
 
 @pytest.fixture
