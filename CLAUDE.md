@@ -37,7 +37,7 @@ Boilerplate (config files, templates, scaffolding) is fine to write on request.
 
 ## Where Claude guidance and tooling goes
 
-- **This repository:** only what is specific to bravura: `CLAUDE.md`, `.claude/skills/` and
+- **This repository:** only what is specific to bravura: `CLAUDE.md`, `.claude/skills/`, `.claude/agents/` and
   `.claude/settings.json`. Cloud sessions see the cloned repository but not `~/.claude/`, so
   any rule they must follow belongs here.
 - **Personal (`~/.claude/`):** preferences and anything that is not specific to this project.
