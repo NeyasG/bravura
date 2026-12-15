@@ -1,9 +1,16 @@
-from fastapi import FastAPI
+import pathlib
+
+from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse
+from fastapi.templating import Jinja2Templates
 
 from bravura.theory import Root, ScaleType, notes_of_scale
 
 app = FastAPI()
+
+root_directory = pathlib.Path(__file__).parent
+templates_directory = root_directory / "templates"
+templates = Jinja2Templates(directory=templates_directory)
 
 
 @app.get("/")
@@ -12,31 +19,17 @@ def homepage():
 
 
 @app.get("/scales", response_class=HTMLResponse)
-def serve_scales(root: Root | None = None, scale_type: ScaleType | None = None):
-    if not root or not scale_type:
-        return """
-        <!DOCTYPE html>
-        <html>
-            <head>
-                <title>Scales</title>
-            </head>
-            <body>
-                <h1>Choose a scale</h1>
-            </body>
-        </html>
-        """
+def serve_scales(
+    request: Request,
+    root: Root | None = None,
+    scale_type: ScaleType | None = None,
+):
+    if root and scale_type:
+        notes = notes_of_scale(root, scale_type)
+        return templates.TemplateResponse(
+            request=request,
+            name="scales.html",
+            context={"root": root, "scale_type": scale_type, "notes": notes},
+        )
     else:
-        return f"""
-        <!DOCTYPE html>
-        <html>
-            <head>
-                <title>Scales</title>
-            </head>
-            <body>
-                <h1>
-                You chose the {root} {scale_type} scale!
-                {", ".join(notes_of_scale(root, scale_type))}
-                </h1>
-            </body>
-        </html>
-        """
+        return templates.TemplateResponse(request=request, name="scales_home.html")
