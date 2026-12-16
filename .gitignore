@@ -223,3 +223,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Claude Code: personal, per-clone files
+CLAUDE.local.md
+.claude/settings.local.json
