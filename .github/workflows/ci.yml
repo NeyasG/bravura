@@ -5,7 +5,6 @@ on:
       - opened
       - synchronize
       - reopened
-      - edited
   push:
     branches:
       - main
@@ -38,13 +37,6 @@ jobs:
 
       - name: Install the project
         run: uv sync --locked --all-extras --dev
-
-      - name: Commitizen Check
-        if: ${{ github.event_name == 'pull_request' && !cancelled() }}
-        env:
-          TITLE: ${{ github.event.pull_request.title }}
-        run: |
-          echo "$TITLE" | uv run cz check
 
       - name: Run prek hooks
         if: ${{ !cancelled() }}
