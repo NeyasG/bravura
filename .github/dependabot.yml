@@ -31,5 +31,6 @@ updates:
           - "ruff"
           - "tombi"
           - "ty"
+          - "djlint"
     commit-message:
       prefix: "build"
