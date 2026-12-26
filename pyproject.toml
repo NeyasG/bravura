@@ -39,3 +39,6 @@ testpaths = ["tests"]
 
 [tool.ruff.lint]
 extend-select = ["I", "UP", "B", "SIM"]
+
+[tool.tombi.files]
+exclude = ["**/uv.lock"]
