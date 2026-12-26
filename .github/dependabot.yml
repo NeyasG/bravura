@@ -32,5 +32,6 @@ updates:
           - "tombi"
           - "ty"
           - "djlint"
+          - "beautifulsoup"
     commit-message:
       prefix: "build"
