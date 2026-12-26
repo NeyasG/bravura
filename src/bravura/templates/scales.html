@@ -1,5 +1,9 @@
 {% extends "base.html" %}
 {% block content %}
     You chose the {{ root }} {{ scale_type }} scale!
-    {{ notes | join(", ") }}
+    <ul>
+        {% for note in notes %}
+            <li>{{ note }}</li>
+        {% endfor %}
+    </ul>
 {% endblock %}
