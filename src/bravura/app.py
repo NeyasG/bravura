@@ -8,8 +8,8 @@ from bravura.theory import Root, ScaleType, notes_of_scale
 
 app = FastAPI()
 
-root_directory = pathlib.Path(__file__).parent
-templates_directory = root_directory / "templates"
+bravura_directory = pathlib.Path(__file__).parent
+templates_directory = bravura_directory / "templates"
 templates = Jinja2Templates(directory=templates_directory)
 
 
@@ -28,8 +28,8 @@ def serve_scales(
         notes = notes_of_scale(root, scale_type)
         return templates.TemplateResponse(
             request=request,
-            name="scales.html",
+            name="show_scale.html",
             context={"root": root, "scale_type": scale_type, "notes": notes},
         )
     else:
-        return templates.TemplateResponse(request=request, name="scales_home.html")
+        return templates.TemplateResponse(request=request, name="choose_scale.html")
