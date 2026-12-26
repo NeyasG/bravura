@@ -1,3 +1,4 @@
+from bs4 import BeautifulSoup
 from fastapi.testclient import TestClient
 from pytest_bdd import given, parsers, scenarios, then, when
 
@@ -26,4 +27,6 @@ def split_notes(note_str: str):
     converters={"notes": split_notes},
 )
 def check_scale_notes(scale_response, notes):
-    assert ", ".join(notes) in scale_response.text
+    soup = BeautifulSoup(scale_response.text, features="html.parser")
+    response_notes = [note.text for note in soup.select("li")]
+    assert notes == response_notes
